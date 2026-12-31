@@ -99,7 +99,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # GitHub token from environment
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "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")
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 
 # Caching
 CACHES = {
