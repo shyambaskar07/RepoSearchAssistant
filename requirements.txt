@@ -4,6 +4,5 @@ whitenoise
 PyGithub
 numpy
 requests
-faiss-cpu
-pypdf
+PyPDF2
 python-dotenv
