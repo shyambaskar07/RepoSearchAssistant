@@ -5,4 +5,4 @@ PyGithub
 numpy
 requests
 PyPDF2
-python-dotenv
+python-docx
