@@ -21,7 +21,7 @@ def github_similarity_search(request):
     if not query.strip(): return JsonResponse({"error": "Query required"}, status=400)
     try:
         from github import Github
-        from sentence_transformers import util
+        import numpy as np
         g = Github(getattr(settings, "GITHUB_TOKEN", ""))
         repos = g.search_repositories(query=f'{query} in:description,name', sort="stars", order="desc")
         repo_texts, repo_info = [], []
@@ -32,10 +32,10 @@ def github_similarity_search(request):
                 repo_info.append({"full_name": repo.full_name, "url": repo.html_url})
         if not repo_texts: return JsonResponse({"repositories": []})
         query_emb = engine.embed_text(query)
-        repo_embs = engine.EMBED_MODEL.encode(repo_texts)
-        sims = util.cos_sim(query_emb, repo_embs)[0]
+        repo_embs = np.array([engine.embed_text(text) for text in repo_texts])
+        sims = np.dot(repo_embs, query_emb)
         repositories = []
-        for i in sims.argsort(descending=True)[:5]:
+        for i in sims.argsort()[::-1][:5]:
             idx = i.item()
             repositories.append({"title": repo_info[idx]["full_name"], "url": repo_info[idx]["url"], "similarity": round(float(sims[idx]), 3)})
         return JsonResponse({"query": query, "repositories": repositories})
