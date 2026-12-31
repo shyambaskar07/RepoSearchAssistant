@@ -25,7 +25,7 @@ def github_similarity_search(request):
         g = Github(getattr(settings, "GITHUB_TOKEN", ""))
         repos = g.search_repositories(query=f'{query} in:description,name', sort="stars", order="desc")
         repo_texts, repo_info = [], []
-        for repo in list(repos)[:10]:
+        for repo in repos[:10]:
             desc = (repo.description or "").strip()
             if desc:
                 repo_texts.append(desc)
