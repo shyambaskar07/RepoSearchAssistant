@@ -31,8 +31,9 @@ def github_similarity_search(request):
                 repo_texts.append(desc)
                 repo_info.append({"full_name": repo.full_name, "url": repo.html_url})
         if not repo_texts: return JsonResponse({"repositories": []})
-        query_emb = engine.embed_text(query)
-        repo_embs = np.array([engine.embed_text(text) for text in repo_texts])
+        all_embs = engine.embed_batch([query] + repo_texts)
+        query_emb = all_embs[0]
+        repo_embs = all_embs[1:]
         sims = np.dot(repo_embs, query_emb)
         repositories = []
         for i in sims.argsort()[::-1][:5]:
